@@ -1,0 +1,967 @@
+/* ── MODERN DESIGN SYSTEM & VARS ── */
+:root {
+  --bg-deep: #070a14;
+  --bg-mid: #150b28;
+  --bg-top: #2c1242;
+  --primary-pink: #ff7ebb;
+  --primary-gold: #ffd166;
+  --primary-purple: #9d4edd;
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.24);
+  --card-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --pointer-x: 0;
+  --pointer-y: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-deep);
+  color: #ffffff;
+  position: relative;
+  background-image: 
+    radial-gradient(circle at 50% 30%, #3d1b5a 0%, transparent 55%),
+    radial-gradient(circle at 15% 75%, #2a0e44 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, #1e133e 0%, transparent 40%),
+    linear-gradient(175deg, var(--bg-deep) 0%, var(--bg-mid) 45%, var(--bg-top) 100%);
+}
+
+/* ── SCENE & LIGHTING ── */
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.5;
+  animation: pulseGlow 10s ease-in-out infinite alternate;
+}
+
+.bg-glow-1 {
+  width: 50vw;
+  height: 50vw;
+  left: -10vw;
+  top: -10vw;
+  background: radial-gradient(circle, rgba(255, 126, 187, 0.35), transparent 70%);
+}
+
+.bg-glow-2 {
+  width: 45vw;
+  height: 45vw;
+  right: -8vw;
+  bottom: 5vw;
+  background: radial-gradient(circle, rgba(157, 78, 221, 0.4), transparent 70%);
+  animation-delay: -5s;
+}
+
+.stars-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: 
+    radial-gradient(circle at 10% 15%, rgba(255, 255, 255, 0.8) 0 1px, transparent 2px),
+    radial-gradient(circle at 80% 12%, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 45% 25%, rgba(255, 255, 255, 0.7) 0 1px, transparent 2px),
+    radial-gradient(circle at 70% 40%, rgba(255, 255, 255, 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 25% 60%, rgba(255, 255, 255, 0.75) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 90% 70%, rgba(255, 255, 255, 0.8) 0 1px, transparent 2px);
+  background-size: 320px 320px, 400px 400px, 250px 250px, 350px 350px, 280px 280px, 420px 420px;
+  opacity: 0.4;
+  animation: starTwinkle 7s ease-in-out infinite alternate;
+}
+
+.fireflies-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffea79;
+  box-shadow: 0 0 10px #ffea79, 0 0 20px #ffd166;
+  animation: floatFirefly var(--duration, 8s) ease-in-out infinite alternate;
+  opacity: 0.8;
+}
+
+/* ── STAGE & SOIL ── */
+.garden-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.soil-mound {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 22vh;
+  background: radial-gradient(ellipse at 50% 20%, #291810 0%, #170d08 60%, #0a0503 100%);
+  border-radius: 50% 50% 0 0 / 60px 60px 0 0;
+  box-shadow: 
+    inset 0 12px 35px rgba(0, 0, 0, 0.8),
+    inset 0 2px 10px rgba(130, 80, 40, 0.3),
+    0 -10px 40px rgba(0, 0, 0, 0.6);
+  z-index: 2;
+}
+
+.soil-mound::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: radial-gradient(ellipse at 50% 100%, rgba(90, 160, 80, 0.35) 0%, transparent 70%);
+}
+
+.grass-tufts {
+  position: absolute;
+  top: -12px;
+  width: 100%;
+  height: 24px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.tuft {
+  width: 28px;
+  height: 18px;
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(135deg, #62b146, #2d5a23);
+  transform: rotate(-15deg);
+  box-shadow: -2px 2px 4px rgba(0,0,0,0.4);
+}
+
+.tuft:nth-child(even) {
+  transform: rotate(20deg) scaleX(-1);
+  background: linear-gradient(135deg, #7ad65b, #386f2b);
+}
+
+/* ── TULIP GARDEN ── */
+.tulip-garden {
+  position: relative;
+  z-index: 3;
+  width: min(94vw, 1000px);
+  height: min(85vh, 720px);
+  pointer-events: auto;
+}
+
+/* ── TULIP COMPONENT ── */
+.tulip {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  width: var(--size, 90px);
+  height: calc(var(--size, 90px) * 2.6);
+  transform: 
+    translateX(-50%) 
+    translate(var(--tx, 0px), var(--ty, 0px)) 
+    rotate(var(--rot, 0deg)) 
+    scale(var(--scale, 1));
+  transform-origin: bottom center;
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), filter 600ms ease;
+  animation: tulipSway var(--sway-dur, 6s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.45));
+  cursor: pointer;
+}
+
+.tulip:hover {
+  filter: drop-shadow(0 20px 35px rgba(255, 126, 187, 0.5)) brightness(1.1);
+}
+
+/* Stem & Leaves */
+.tulip-stem {
+  position: absolute;
+  left: calc(50% - 4.5px);
+  bottom: 0;
+  width: 9px;
+  height: 72%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #99e282 0%, #4a943a 45%, #25531d 100%);
+  box-shadow: inset 2px 0 3px rgba(255, 255, 255, 0.4), inset -2px 0 4px rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+.tulip-leaf {
+  position: absolute;
+  bottom: 15%;
+  width: 55px;
+  height: 120px;
+  border-radius: 100px 0 100px 0;
+  background: linear-gradient(140deg, #a7ee91, #489b39 50%, #204e19);
+  box-shadow: inset 2px 2px 5px rgba(255, 255, 255, 0.3), 0 8px 15px rgba(0, 0, 0, 0.3);
+  transform-origin: bottom center;
+  z-index: 1;
+  transition: transform 800ms ease;
+}
+
+.tulip-leaf.left {
+  left: -28px;
+  transform: rotate(-24deg) scaleX(1);
+}
+
+.tulip-leaf.right {
+  right: -28px;
+  transform: rotate(24deg) scaleX(-1);
+}
+
+/* Tulip Bud Head (CERRADO por defecto) */
+.tulip-head {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 40%;
+  z-index: 3;
+}
+
+/* Closed Bud Layering */
+.bud-core {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.petal {
+  position: absolute;
+  bottom: 0;
+  width: 78%;
+  height: 96%;
+  border-radius: 50% 50% 42% 42% / 70% 70% 30% 30%;
+  transform-origin: bottom center;
+  transition: 
+    transform 900ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 700ms ease,
+    border-radius 900ms ease;
+  box-shadow: 
+    inset 0 4px 12px rgba(255, 255, 255, 0.4),
+    inset 0 -8px 16px rgba(0, 0, 0, 0.3),
+    0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Specific Petal Layers in CLOSED BUD state */
+.petal.petal-back {
+  width: 82%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--c-light), var(--c-mid) 50%, var(--c-dark));
+  transform: scale(0.95);
+  z-index: 1;
+  filter: brightness(0.85);
+}
+
+.petal.petal-left {
+  left: 3%;
+  background: linear-gradient(165deg, var(--c-light), var(--c-mid) 55%, var(--c-dark));
+  transform: rotate(-12deg) scaleX(0.95);
+  z-index: 2;
+}
+
+.petal.petal-right {
+  right: 3%;
+  background: linear-gradient(195deg, var(--c-light), var(--c-mid) 55%, var(--c-dark));
+  transform: rotate(12deg) scaleX(0.95);
+  z-index: 3;
+}
+
+.petal.petal-front {
+  width: 70%;
+  height: 88%;
+  left: 15%;
+  background: linear-gradient(180deg, var(--c-light), var(--c-mid) 45%, var(--c-dark));
+  transform: translateY(4px) scale(0.92);
+  z-index: 4;
+  box-shadow: 
+    inset 0 6px 14px rgba(255, 255, 255, 0.5),
+    0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* Hidden Pollen Center when Closed */
+.stamen-cluster {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  width: 36px;
+  height: 44px;
+  z-index: 2;
+  opacity: 0;
+  transition: transform 800ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 600ms ease;
+  pointer-events: none;
+}
+
+.stamen {
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 28px;
+  background: #ffe57f;
+  border-radius: 4px;
+  transform-origin: bottom center;
+}
+
+.stamen::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -3px;
+  width: 10px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffb703;
+  box-shadow: 0 0 8px #ffd166;
+}
+
+.stamen.s1 { left: 8px; transform: rotate(-15deg); }
+.stamen.s2 { left: 16px; transform: rotate(0deg); height: 32px; }
+.stamen.s3 { left: 24px; transform: rotate(15deg); }
+
+.pistil {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 30px;
+  background: #c3e88d;
+  border-radius: 4px;
+}
+
+.pistil::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -2px;
+  width: 12px;
+  height: 8px;
+  border-radius: 40%;
+  background: #a7ee91;
+}
+
+/* Aura Glow when Bloomed */
+.bloom-aura {
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c-light) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 800ms ease, transform 800ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── BLOOMED STATE (ON CLICK) ── */
+body.bloomed .tulip .bloom-aura {
+  opacity: 0.45;
+  transform: scale(1.4);
+}
+
+body.bloomed .tulip .stamen-cluster {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  transition-delay: 200ms;
+}
+
+body.bloomed .tulip .petal.petal-left {
+  transform: rotate(-52deg) translateX(-18px) translateY(-6px) scale(1.05);
+  border-radius: 70% 30% 50% 50% / 80% 40% 40% 40%;
+  filter: brightness(1.05);
+}
+
+body.bloomed .tulip .petal.petal-right {
+  transform: rotate(52deg) translateX(18px) translateY(-6px) scale(1.05);
+  border-radius: 30% 70% 50% 50% / 40% 80% 40% 40%;
+  filter: brightness(1.05);
+}
+
+body.bloomed .tulip .petal.petal-front {
+  transform: translateY(18px) scaleY(0.72) scaleX(1.15);
+  border-radius: 40% 40% 60% 60%;
+  filter: brightness(1.1);
+}
+
+body.bloomed .tulip .petal.petal-back {
+  transform: translateY(-16px) scale(1.1);
+  filter: brightness(1.15);
+}
+
+body.bloomed .tulip-leaf.left {
+  transform: rotate(-38deg) scaleX(1.1);
+}
+
+body.bloomed .tulip-leaf.right {
+  transform: rotate(38deg) scaleX(-1.1);
+}
+
+/* ── PENGUIN FIELD & PENGUINS ── */
+.penguin-field {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: auto;
+}
+
+.penguin {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  width: 95px;
+  height: 115px;
+  transform: 
+    translateX(-50%) 
+    translate(var(--px, 0px), var(--py, 0px)) 
+    scale(0);
+  opacity: 0;
+  transition: 
+    opacity 800ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 900ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.4));
+}
+
+body.bloomed .penguin {
+  opacity: 1;
+  transform: 
+    translateX(-50%) 
+    translate(var(--px, 0px), var(--py, 0px)) 
+    scale(var(--pscale, 1));
+  animation: penguinWaddle var(--wdur, 4.5s) ease-in-out infinite alternate;
+  animation-delay: var(--pdelay, 0s);
+}
+
+.penguin:hover {
+  transform: 
+    translateX(-50%) 
+    translate(var(--px, 0px), calc(var(--py, 0px) - 12px)) 
+    scale(calc(var(--pscale, 1) * 1.1)) !important;
+}
+
+/* Penguin CSS Vector Construction */
+.p-body {
+  position: absolute;
+  inset: 12px 10px 0 10px;
+  border-radius: 45px 45px 38px 38px;
+  background: linear-gradient(180deg, #1e1b2e 0%, #0d0b16 100%);
+  box-shadow: inset 0 -6px 12px rgba(255, 255, 255, 0.15);
+}
+
+.p-belly {
+  position: absolute;
+  left: 15%;
+  bottom: 6px;
+  width: 70%;
+  height: 68%;
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  background: linear-gradient(180deg, #ffffff 0%, #f0e6ff 100%);
+  box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.p-eye {
+  position: absolute;
+  top: 24px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #090611;
+  box-shadow: 0 0 0 3px #ffffff;
+}
+
+.p-eye.left { left: 26px; }
+.p-eye.right { right: 26px; }
+
+.p-eye::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.p-beak {
+  position: absolute;
+  top: 36px;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 13px;
+  border-radius: 40% 40% 60% 60%;
+  background: linear-gradient(135deg, #ff9e00, #ff6d00);
+  box-shadow: 0 2px 6px rgba(255, 109, 0, 0.4);
+}
+
+.p-blush {
+  position: absolute;
+  top: 38px;
+  width: 12px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 126, 187, 0.6);
+  filter: blur(0.5px);
+}
+
+.p-blush.left { left: 14px; }
+.p-blush.right { right: 14px; }
+
+.p-flipper {
+  position: absolute;
+  top: 45px;
+  width: 22px;
+  height: 48px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #2b2640, #141124);
+  transform-origin: top center;
+  box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.3);
+}
+
+.p-flipper.left {
+  left: -8px;
+  transform: rotate(22deg);
+}
+
+.p-flipper.right {
+  right: -8px;
+  transform: rotate(-22deg);
+}
+
+.p-feet {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.p-foot {
+  width: 26px;
+  height: 12px;
+  border-radius: 12px 12px 6px 6px;
+  background: linear-gradient(135deg, #ff9e00, #ff6d00);
+  box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+}
+
+/* Penguin Accessories */
+.p-accessory {
+  position: absolute;
+  z-index: 10;
+}
+
+.acc-crown {
+  top: -4px;
+  left: calc(50% - 15px);
+  font-size: 1.6rem;
+  filter: drop-shadow(0 4px 8px rgba(255, 215, 0, 0.6));
+}
+
+.acc-glasses {
+  top: 22px;
+  left: calc(50% - 22px);
+  font-size: 1.5rem;
+}
+
+.acc-bowtie {
+  top: 48px;
+  left: calc(50% - 14px);
+  font-size: 1.3rem;
+}
+
+.acc-flower {
+  top: 35px;
+  right: -14px;
+  font-size: 1.5rem;
+}
+
+/* Interactive Speech Bubble */
+.speech-bubble {
+  position: absolute;
+  top: -48px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  background: rgba(255, 255, 255, 0.95);
+  color: #1a0f30;
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 200ms ease;
+  z-index: 20;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px 6px 0 6px;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.95) transparent transparent transparent;
+}
+
+.speech-bubble.active {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+}
+
+/* ── CENTERPIECE UI & FUNNY BUTTON ── */
+.centerpiece-wrapper {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.funny-button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 500ms ease;
+}
+
+.funny-tooltip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ffea79;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  animation: floatTooltip 4s ease-in-out infinite alternate;
+}
+
+.bloom-button {
+  border: 0;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 22px 42px;
+  color: #160a28;
+  font-family: var(--font-sans);
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, #ffffff 0%, #ffd166 40%, #ff7ebb 80%, #9d4edd 100%);
+  box-shadow: 
+    0 18px 45px rgba(255, 126, 187, 0.45),
+    0 6px 15px rgba(0, 0, 0, 0.2),
+    inset 0 2px 0 rgba(255, 255, 255, 0.8);
+  transition: transform 250ms ease, box-shadow 250ms ease, filter 250ms ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bloom-button:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 
+    0 26px 60px rgba(255, 126, 187, 0.65),
+    inset 0 2px 0 rgba(255, 255, 255, 0.9);
+  filter: brightness(1.06);
+  animation: buttonWobble 0.6s ease-in-out;
+}
+
+.bloom-button:active {
+  transform: translateY(-1px) scale(0.97);
+}
+
+/* ── FRIENDSHIP DAY CARD ── */
+.friendship-card {
+  position: absolute;
+  width: min(90vw, 540px);
+  padding: 38px 36px;
+  border-radius: 36px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  box-shadow: var(--card-shadow);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  transform: scale(0.85) translateY(30px);
+  pointer-events: none;
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-badge {
+  background: linear-gradient(90deg, #ffd166, #ff7ebb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.card-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #ffffff 30%, #ffe3a8 70%, #ffb3d9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+}
+
+.card-message {
+  font-size: clamp(1.02rem, 2.2vw, 1.22rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 400;
+}
+
+.card-deco {
+  display: flex;
+  gap: 14px;
+  font-size: 1.4rem;
+  margin: 4px 0;
+  animation: bounceDeco 3s ease-in-out infinite alternate;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.action-btn {
+  border: 0;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+  transition: all 220ms ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.action-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+}
+
+.action-btn.btn-dance {
+  background: linear-gradient(135deg, rgba(255, 126, 187, 0.4), rgba(157, 78, 221, 0.4));
+  border-color: rgba(255, 126, 187, 0.6);
+}
+
+/* Bloomed state UI behavior */
+body.bloomed .funny-button-container {
+  opacity: 0;
+  transform: scale(0.7) translateY(-30px);
+  pointer-events: none;
+}
+
+body.bloomed .friendship-card {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+  transition-delay: 200ms;
+}
+
+/* ── FLOATING AUDIO BUTTON ── */
+.audio-toggle {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: all 200ms ease;
+}
+
+.audio-toggle:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ── CONFETTI & PARTICLES ── */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-item {
+  position: absolute;
+  top: -20px;
+  animation: confettiDrop var(--dur, 4s) linear var(--delay, 0s) forwards;
+}
+
+@keyframes confettiDrop {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(105vh) rotate(var(--spin, 720deg)) scale(0.5);
+  }
+}
+
+/* ── KEYFRAMES ── */
+@keyframes tulipSway {
+  0% {
+    transform: 
+      translateX(-50%) 
+      translate(var(--tx, 0px), var(--ty, 0px)) 
+      rotate(calc(var(--rot, 0deg) - 2.5deg)) 
+      scale(var(--scale, 1));
+  }
+  100% {
+    transform: 
+      translateX(-50%) 
+      translate(var(--tx, 0px), calc(var(--ty, 0px) - 6px)) 
+      rotate(calc(var(--rot, 0deg) + 2.5deg)) 
+      scale(var(--scale, 1));
+  }
+}
+
+@keyframes penguinWaddle {
+  0%, 100% {
+    transform: 
+      translateX(-50%) 
+      translate(var(--px, 0px), var(--py, 0px)) 
+      rotate(-3deg) 
+      scale(var(--pscale, 1));
+  }
+  50% {
+    transform: 
+      translateX(-50%) 
+      translate(calc(var(--px, 0px) + 5px), calc(var(--py, 0px) - 6px)) 
+      rotate(3deg) 
+      scale(calc(var(--pscale, 1) * 1.03));
+  }
+}
+
+@keyframes pulseGlow {
+  0% { opacity: 0.35; transform: scale(1); }
+  100% { opacity: 0.65; transform: scale(1.15); }
+}
+
+@keyframes starTwinkle {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.6; }
+}
+
+@keyframes floatFirefly {
+  0% { transform: translate(0, 0); opacity: 0.2; }
+  50% { opacity: 0.9; }
+  100% { transform: translate(var(--fx, 40px), var(--fy, -60px)); opacity: 0.3; }
+}
+
+@keyframes floatTooltip {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes buttonWobble {
+  0%, 100% { transform: translateY(-4px) scale(1.04) rotate(0deg); }
+  25% { transform: translateY(-4px) scale(1.04) rotate(-2deg); }
+  75% { transform: translateY(-4px) scale(1.04) rotate(2deg); }
+}
+
+@keyframes bounceDeco {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 650px) {
+  .friendship-card {
+    padding: 28px 22px;
+    border-radius: 28px;
+  }
+  .card-title {
+    font-size: 2.1rem;
+  }
+  .bloom-button {
+    padding: 18px 30px;
+    font-size: 1.1rem;
+  }
+  .tulip {
+    --size: 72px;
+  }
+  .penguin {
+    width: 78px;
+    height: 95px;
+  }
+}
