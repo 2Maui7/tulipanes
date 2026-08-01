@@ -1,363 +1,348 @@
-// ── DOM ELEMENTS ──
-const tulipGarden = document.getElementById("tulipGarden");
-const penguinField = document.getElementById("penguinField");
-const bloomBtn = document.getElementById("bloomBtn");
-const btnText = document.getElementById("btnText");
-const funnyTooltip = document.getElementById("funnyTooltip");
-const friendshipCard = document.getElementById("friendshipCard");
+const garden = document.getElementById("garden");
+const penguinLayer = document.getElementById("penguinLayer");
+const btn = document.getElementById("btn");
+const card = document.getElementById("card");
+const cardText = document.getElementById("cardText");
 const resetBtn = document.getElementById("resetBtn");
-const danceBtn = document.getElementById("danceBtn");
-const colorBtn = document.getElementById("colorBtn");
-const audioToggle = document.getElementById("audioToggle");
-const audioIcon = document.getElementById("audioIcon");
-const confettiContainer = document.getElementById("confettiContainer");
-const firefliesContainer = document.getElementById("firefliesContainer");
+const partyBtn = document.getElementById("partyBtn");
+const confettiBox = document.getElementById("confetti");
+const partyLayer = document.getElementById("partyLayer");
+const partyMusic = document.getElementById("partyMusic");
+const pulseRing = document.getElementById("pulseRing");
+const fireflies = document.getElementById("fireflies");
 
-// ── APP STATE ──
-let isBloomed = false;
-let isAudioMuted = false;
-let audioCtx = null;
+let bloomed = false;
+let partying = false;
+let partyTimer = null;
+let confettiRain = null;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// ── COLOR PALETTES ──
-const tulipPalettes = [
-  { light: "#ff9ebb", mid: "#e63956", dark: "#9b112c" }, // Rose Crimson
-  { light: "#ffb703", mid: "#fb8500", dark: "#d45100" }, // Sunset Amber
-  { light: "#e0aaff", mid: "#9d4edd", dark: "#5a189a" }, // Royal Violet
-  { light: "#ffc6ff", mid: "#f72585", dark: "#7209b7" }, // Orchid Pink
-  { light: "#ffd6ff", mid: "#e879f9", dark: "#a21caf" }, // Soft Pastel Pink
-  { light: "#ffe8d6", mid: "#ff9770", dark: "#e76f51" }, // Peach Coral
+/* ── PALETTES ── */
+const palettes = [
+  ["#ff9ebb", "#e63956", "#9b112c"],
+  ["#ffb703", "#fb8500", "#d45100"],
+  ["#e0aaff", "#9d4edd", "#5a189a"],
+  ["#ffc6ff", "#f72585", "#7209b7"],
+  ["#ffd6ff", "#e879f9", "#a21caf"],
+  ["#ffe8d6", "#ff9770", "#e76f51"],
 ];
 
-// ── FUNNY BUTTON TEXTS & TOOLTIPS ──
-const funnyButtonPhrases = [
-  "¡Púchale al botoncito coqueto! 😜",
-  "¡Abracadabra Tulipán! 🌷✨",
-  "¡Tócame con amooor! 💖",
-  "¡Púchale aquí, guapo/a! 🚀",
-  "¡Apretadito pero bonito! 🔓",
+const penguinSpeech = [
+  "¡Nook Nook! 👑",
+  "¡El más cool! 🕶️",
+  "¡Feliz Amistad! 💖",
+  "¡Un tulipán! 🌷",
+  "¡Eres genial! ✨",
+  "¡Abrazo congelado! ❄️",
 ];
 
-const funnyTooltips = [
-  "⚠️ Peligro: Puede causar ternura extrema",
-  "✨ 100% libre de espinas y 100% amor",
-  "🐧 Los pingüinos están impacientes",
-  "🌷 ¡Presiona para la magia!",
+const penguinAcc = [
+  '<span class="pacc acc-top">👑</span>',
+  '<span class="pacc acc-top">🎩</span>',
+  '<span class="pacc acc-side">🌷</span>',
+  '<span class="pacc acc-top">🎀</span>',
+  '<span class="pacc acc-side">✨</span>',
+  "",
 ];
 
-// ── WEB AUDIO SYNTHESIZER ──
-function initAudio() {
-  if (!audioCtx) {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (AudioContextClass) {
-      audioCtx = new AudioContextClass();
-    }
-  }
-  if (audioCtx && audioCtx.state === "suspended") {
-    audioCtx.resume();
-  }
-}
+/* ── TULIPS ── */
+function makeTulip(i, n) {
+  const t = document.createElement("div");
+  t.className = "tulip";
+  const pal = palettes[i % palettes.length];
+  const angle = ((i - (n - 1) / 2) / n) * 1.4;
+  const rx = 360 + (i % 3) * 30;
+  const tx = Math.sin(angle) * rx;
+  const ty = -Math.cos(angle) * 40 + (i % 2 ? 12 : -8);
+  const rot = angle * 20 + (i % 2 ? 4 : -4);
+  const sc = 0.82 + (i % 4) * 0.05;
 
-function playBloomAudio() {
-  if (isAudioMuted || !audioCtx) return;
-  
-  const notes = [329.63, 415.30, 493.88, 659.25, 830.61]; // E Major Arpeggio
-  notes.forEach((freq, idx) => {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.1);
-    
-    gain.gain.setValueAtTime(0.001, audioCtx.currentTime + idx * 0.1);
-    gain.gain.exponentialRampToValueAtTime(0.2, audioCtx.currentTime + idx * 0.1 + 0.05);
-    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + idx * 0.1 + 1.2);
-    
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    
-    osc.start(audioCtx.currentTime + idx * 0.1);
-    osc.stop(audioCtx.currentTime + idx * 0.1 + 1.3);
-  });
-}
+  t.style.setProperty("--c1", pal[0]);
+  t.style.setProperty("--c2", pal[1]);
+  t.style.setProperty("--c3", pal[2]);
+  t.style.setProperty("--tx", tx.toFixed(1) + "px");
+  t.style.setProperty("--ty", ty.toFixed(1) + "px");
+  t.style.setProperty("--rot", rot.toFixed(1) + "deg");
+  t.style.setProperty("--s", sc.toFixed(2));
+  t.style.setProperty("--sway-dur", (5.5 + (i % 3) * 1.2) + "s");
+  t.style.setProperty("--delay", ((i * 140) % 1400) + "ms");
+  t.style.setProperty("--intro-delay", (0.2 + i * 0.08) + "s");
+  t.style.setProperty("--bloom-delay", (i * 0.12) + "s");
+  t.style.setProperty("--z", 5 + Math.abs(i - n / 2));
 
-function playPenguinAudio() {
-  if (isAudioMuted || !audioCtx) return;
-  
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  
-  osc.type = "triangle";
-  osc.frequency.setValueAtTime(600, audioCtx.currentTime);
-  osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.15);
-  
-  gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
-  
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  
-  osc.start();
-  osc.stop(audioCtx.currentTime + 0.22);
-}
-
-// ── BUILD FIREFLIES ──
-function renderFireflies() {
-  firefliesContainer.innerHTML = "";
-  for (let i = 0; i < 18; i += 1) {
-    const firefly = document.createElement("div");
-    firefly.className = "firefly";
-    firefly.style.left = `${Math.random() * 100}%`;
-    firefly.style.top = `${Math.random() * 85}%`;
-    firefly.style.setProperty("--duration", `${6 + Math.random() * 6}s`);
-    firefly.style.setProperty("--fx", `${-40 + Math.random() * 80}px`);
-    firefly.style.setProperty("--fy", `${-60 + Math.random() * 40}px`);
-    firefly.style.animationDelay = `${Math.random() * 5}s`;
-    firefliesContainer.appendChild(firefly);
-  }
-}
-
-// ── TULIP CREATION ──
-function createTulip(index, total) {
-  const tulip = document.createElement("div");
-  tulip.className = "tulip";
-  
-  const palette = tulipPalettes[index % tulipPalettes.length];
-  
-  // Arrange in semi-circular natural depth arc
-  const angle = ((index - (total - 1) / 2) / total) * 1.3;
-  const radiusX = 380 + (index % 3) * 35;
-  const tx = Math.sin(angle) * radiusX;
-  const ty = -Math.cos(angle) * 45 + (index % 2 === 0 ? -10 : 15);
-  const rot = angle * 22 + (index % 2 === 0 ? -4 : 4);
-  const scale = 0.82 + (index % 4) * 0.06;
-  const swayDur = `${5.5 + (index % 3) * 1.2}s`;
-  const delay = `${(index * 150) % 1500}ms`;
-
-  tulip.style.setProperty("--c-light", palette.light);
-  tulip.style.setProperty("--c-mid", palette.mid);
-  tulip.style.setProperty("--c-dark", palette.dark);
-  tulip.style.setProperty("--tx", `${tx.toFixed(1)}px`);
-  tulip.style.setProperty("--ty", `${ty.toFixed(1)}px`);
-  tulip.style.setProperty("--rot", `${rot.toFixed(1)}deg`);
-  tulip.style.setProperty("--scale", scale.toFixed(2));
-  tulip.style.setProperty("--sway-dur", swayDur);
-  tulip.style.setProperty("--delay", delay);
-  tulip.style.zIndex = Math.floor(10 + Math.abs(index - total / 2));
-
-  tulip.innerHTML = `
-    <div class="bloom-aura"></div>
-    <div class="tulip-head">
-      <div class="stamen-cluster">
+  t.innerHTML = `
+    <div class="aura"></div>
+    <div class="bud">
+      <div class="stamens">
         <span class="stamen s1"></span>
         <span class="stamen s2"></span>
         <span class="stamen s3"></span>
         <span class="pistil"></span>
       </div>
-      <div class="bud-core">
-        <span class="petal petal-back"></span>
-        <span class="petal petal-left"></span>
-        <span class="petal petal-right"></span>
-        <span class="petal petal-front"></span>
-      </div>
+      <span class="petal p-back"></span>
+      <span class="petal p-left"></span>
+      <span class="petal p-right"></span>
+      <span class="petal p-front"></span>
     </div>
-    <div class="tulip-stem"></div>
-    <div class="tulip-leaf left"></div>
-    <div class="tulip-leaf right"></div>
+    <div class="stem"></div>
+    <div class="leaf leaf-l"></div>
+    <div class="leaf leaf-r"></div>
   `;
 
-  tulip.addEventListener("click", () => {
-    if (isBloomed) {
-      playPenguinAudio();
-      spawnConfettiBurstAround(tulip);
-    }
-  });
-
-  return tulip;
+  return t;
 }
 
 function renderGarden() {
-  const totalTulips = 16;
-  tulipGarden.innerHTML = "";
-  for (let i = 0; i < totalTulips; i += 1) {
-    tulipGarden.appendChild(createTulip(i, totalTulips));
-  }
+  const n = 16;
+  garden.innerHTML = "";
+  for (let i = 0; i < n; i++) garden.appendChild(makeTulip(i, n));
 }
 
-// ── PENGUIN CREATION ──
-const penguinConfigs = [
-  { accessory: `<span class="acc-crown p-accessory">👑</span>`, speech: "¡Nook Nook! 👑" },
-  { accessory: `<span class="acc-glasses p-accessory">🕶️</span>`, speech: "¡El más cool del jardín! 🕶️" },
-  { accessory: `<span class="acc-bowtie p-accessory">🎀</span>`, speech: "¡Feliz Día de la Amistad! 💖" },
-  { accessory: `<span class="acc-flower p-accessory">🌷</span>`, speech: "¡Un tulipán para ti! 🌷" },
-  { accessory: `<span class="acc-crown p-accessory">🎩</span>`, speech: "¡Eres una persona genial! ✨" },
-  { accessory: ``, speech: "¡Abrazo congelado! ❄️🤗" },
-];
+/* ── PENGUINS ── */
+function makePenguin(i, n) {
+  const p = document.createElement("div");
+  p.className = "penguin";
+  const angle = ((i - (n - 1) / 2) / n) * 1.6;
+  const rx = 400 + (i % 2) * 35;
+  const px = Math.sin(angle) * rx;
+  const py = -Math.cos(angle) * 25 - 18 + (i % 2 ? 18 : -12);
+  const ps = 0.86 + (i % 3) * 0.07;
 
-function createPenguin(index, total) {
-  const penguin = document.createElement("div");
-  penguin.className = "penguin";
-  
-  const config = penguinConfigs[index % penguinConfigs.length];
-  const angle = ((index - (total - 1) / 2) / total) * 1.5;
-  const radiusX = 420 + (index % 2) * 40;
-  const px = Math.sin(angle) * radiusX;
-  const py = -Math.cos(angle) * 30 - 20 + (index % 2 === 0 ? -15 : 20);
-  const pscale = 0.88 + (index % 3) * 0.08;
-  const wdur = `${4 + (index % 3) * 0.8}s`;
-  const pdelay = `${index * 0.25}s`;
+  p.style.setProperty("--px", px.toFixed(1) + "px");
+  p.style.setProperty("--py", py.toFixed(1) + "px");
+  p.style.setProperty("--ps", ps.toFixed(2));
+  p.style.setProperty("--wdur", (4 + (i % 3) * 0.7) + "s");
+  p.style.setProperty("--pdelay", (i * 0.22) + "s");
+  p.style.setProperty("--pz", 20 + i);
 
-  penguin.style.setProperty("--px", `${px.toFixed(1)}px`);
-  penguin.style.setProperty("--py", `${py.toFixed(1)}px`);
-  penguin.style.setProperty("--pscale", pscale.toFixed(2));
-  penguin.style.setProperty("--wdur", wdur);
-  penguin.style.setProperty("--pdelay", pdelay);
-  penguin.style.zIndex = Math.floor(20 + index);
-
-  penguin.innerHTML = `
-    <div class="speech-bubble" id="speech-${index}">${config.speech}</div>
-    ${config.accessory}
-    <div class="p-body">
-      <div class="p-eye left"></div>
-      <div class="p-eye right"></div>
-      <div class="p-beak"></div>
-      <div class="p-blush left"></div>
-      <div class="p-blush right"></div>
-      <div class="p-belly"></div>
-      <div class="p-flipper left"></div>
-      <div class="p-flipper right"></div>
+  p.innerHTML = `
+    <div class="bubble" id="bub${i}">${penguinSpeech[i % penguinSpeech.length]}</div>
+    ${penguinAcc[i % penguinAcc.length]}
+    <div class="pb">
+      <div class="peye peye-l"></div>
+      <div class="peye peye-r"></div>
+      <div class="pbeak"></div>
+      <div class="pblush pblush-l"></div>
+      <div class="pblush pblush-r"></div>
+      <div class="pbelly"></div>
+      <div class="pflipper pflipper-l"></div>
+      <div class="pflipper pflipper-r"></div>
     </div>
-    <div class="p-feet">
-      <div class="p-foot"></div>
-      <div class="p-foot"></div>
+    <div class="pfeet">
+      <div class="pfoot"></div>
+      <div class="pfoot"></div>
     </div>
   `;
 
-  penguin.addEventListener("click", (e) => {
+  p.addEventListener("click", (e) => {
     e.stopPropagation();
-    playPenguinAudio();
-    const bubble = document.getElementById(`speech-${index}`);
-    if (bubble) {
-      bubble.classList.add("active");
-      setTimeout(() => bubble.classList.remove("active"), 2400);
-    }
+    const bub = document.getElementById("bub" + i);
+    bub.classList.add("show");
+    setTimeout(() => bub.classList.remove("show"), 2400);
   });
 
-  return penguin;
+  return p;
 }
 
 function renderPenguins() {
-  const totalPenguins = 6;
-  penguinField.innerHTML = "";
-  for (let i = 0; i < totalPenguins; i += 1) {
-    penguinField.appendChild(createPenguin(i, totalPenguins));
-  }
+  const n = 6;
+  penguinLayer.innerHTML = "";
+  for (let i = 0; i < n; i++) penguinLayer.appendChild(makePenguin(i, n));
 }
 
-// ── CONFETTI SYSTEM ──
-function spawnConfetti(count = 70) {
-  const icons = ["🌸", "💖", "✨", "🌷", "⭐", "💛", "🎉"];
-  for (let i = 0; i < count; i += 1) {
-    const confetti = document.createElement("div");
-    confetti.className = "confetti-item";
-    confetti.innerText = icons[Math.floor(Math.random() * icons.length)];
-    confetti.style.left = `${Math.random() * 100}%`;
-    confetti.style.fontSize = `${1.1 + Math.random() * 1.4}rem`;
-    confetti.style.setProperty("--dur", `${3 + Math.random() * 3}s`);
-    confetti.style.setProperty("--delay", `${Math.random() * 1.5}s`);
-    confetti.style.setProperty("--spin", `${360 + Math.random() * 720}deg`);
-    confettiContainer.appendChild(confetti);
-  }
+/* ── PARTY PENGUINS ── */
+const partySpeech = [
+  "¡Fiesta! 🎉",
+  "¡Baila! 💃",
+  "🕺 ¡Conga! 🐧",
+  "¡Salta! ⬆️",
+  "🎶 Nook Nook 🎶",
+  "¡Brinda! 🥂",
+];
 
-  setTimeout(() => {
-    confettiContainer.innerHTML = "";
-  }, 6000);
-}
+function makePartyPenguin(i, n) {
+  const p = document.createElement("div");
+  p.className = "penguin party";
+  // Distribute across the full width in a gentle arc, each its own column.
+  const t = n === 1 ? 0.5 : i / (n - 1);           // 0..1 left to right
+  const spread = (t - 0.5) * 2;                      // -1..1
+  const px = spread * (300 + (i % 2) * 22);          // wide horizontal separation
+  const arc = Math.abs(spread) * 0.55;               // higher at the sides
+  const py = -arc * 70 - (i % 2) * 16 - 6;           // staggered height
+  const ps = 0.5 + (1 - arc) * 0.4 - (i % 3) * 0.02;
 
-function spawnConfettiBurstAround(element) {
-  const rect = element.getBoundingClientRect();
-  const icons = ["✨", "🌷", "💖", "🌸"];
-  for (let i = 0; i < 12; i += 1) {
-    const p = document.createElement("div");
-    p.className = "confetti-item";
-    p.innerText = icons[Math.floor(Math.random() * icons.length)];
-    p.style.left = `${rect.left + rect.width / 2 + (-40 + Math.random() * 80)}px`;
-    p.style.top = `${rect.top + (-20 + Math.random() * 40)}px`;
-    p.style.fontSize = "1.2rem";
-    p.style.setProperty("--dur", `${1.5 + Math.random()}s`);
-    p.style.setProperty("--spin", `${180 + Math.random() * 360}deg`);
-    confettiContainer.appendChild(p);
-  }
-}
+  p.style.setProperty("--px", px.toFixed(1) + "px");
+  p.style.setProperty("--py", py.toFixed(1) + "px");
+  p.style.setProperty("--ps", ps.toFixed(2));
+  p.style.setProperty("--wdur", (1.1 + (i % 3) * 0.15) + "s");
+  p.style.setProperty("--pdelay", (i * 0.06) + "s");
+  p.style.setProperty("--pz", Math.round(40 + (1 - Math.abs(spread)) * 30));
 
-// ── BLOOM STATE TOGGLE ──
-function setBloomState(bloomed) {
-  isBloomed = bloomed;
-  document.body.classList.toggle("bloomed", isBloomed);
+  p.innerHTML = `
+    <div class="bubble" id="pbub${i}">${partySpeech[i % partySpeech.length]}</div>
+    <div class="party-hat"></div>
+    <div class="pb">
+      <div class="peye peye-l"></div>
+      <div class="peye peye-r"></div>
+      <div class="pbeak"></div>
+      <div class="pblush pblush-l"></div>
+      <div class="pblush pblush-r"></div>
+      <div class="pbelly"></div>
+      <div class="pflipper pflipper-l"></div>
+      <div class="pflipper pflipper-r"></div>
+    </div>
+    <div class="pfeet">
+      <div class="pfoot"></div>
+      <div class="pfoot"></div>
+    </div>
+  `;
 
-  if (isBloomed) {
-    playBloomAudio();
-    spawnConfetti(90);
-  }
-}
-
-// ── EVENT LISTENERS ──
-bloomBtn.addEventListener("click", () => {
-  initAudio();
-  setBloomState(true);
-});
-
-resetBtn.addEventListener("click", () => {
-  setBloomState(false);
-});
-
-danceBtn.addEventListener("click", () => {
-  initAudio();
-  playBloomAudio();
-  spawnConfetti(100);
-  // Trigger speech bubbles on all penguins
-  const bubbles = document.querySelectorAll(".speech-bubble");
-  bubbles.forEach((b, idx) => {
-    setTimeout(() => {
-      b.classList.add("active");
-      setTimeout(() => b.classList.remove("active"), 2500);
-    }, idx * 250);
+  p.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const bub = document.getElementById("pbub" + i);
+    if (!bub) return;
+    bub.classList.add("show");
+    setTimeout(() => bub.classList.remove("show"), 2400);
   });
-});
 
-colorBtn.addEventListener("click", () => {
-  initAudio();
-  playPenguinAudio();
-  // Shuffle palettes
-  tulipPalettes.sort(() => Math.random() - 0.5);
-  renderGarden();
-  if (isBloomed) {
-    document.body.classList.add("bloomed");
+  return p;
+}
+
+function renderPartyPenguins(count) {
+  for (let i = 0; i < count; i++) partyLayer.appendChild(makePartyPenguin(i, count));
+}
+
+function removePartyPenguins() {
+  partyLayer.querySelectorAll(".penguin.party").forEach((p) => {
+    p.style.opacity = "0";
+    p.style.transform = "translateX(-50%) translate(var(--px), var(--py)) scale(0)";
+  });
+  setTimeout(() => {
+    partyLayer.querySelectorAll(".penguin.party").forEach((p) => p.remove());
+  }, 600);
+}
+
+/* ── PARTY MUSIC ── */
+const MUSIC_START = 40;
+let musicAudio = null;
+let wantMusic = false;
+
+function startMusic() {
+  wantMusic = true;
+  if (!musicAudio) {
+    musicAudio = document.createElement("audio");
+    musicAudio.src = "audio/musaeleva.mp3";
+    musicAudio.loop = true;
+    musicAudio.setAttribute("preload", "auto");
+    partyMusic.appendChild(musicAudio);
   }
-});
+  musicAudio.currentTime = MUSIC_START;
+  musicAudio.volume = 0.7;
+  musicAudio.play().catch(() => {});
+  partyMusic.classList.add("show");
+}
 
-audioToggle.addEventListener("click", () => {
-  initAudio();
-  isAudioMuted = !isAudioMuted;
-  audioIcon.innerText = isAudioMuted ? "🔇" : "🔊";
-});
+function stopMusic() {
+  wantMusic = false;
+  if (musicAudio) {
+    musicAudio.pause();
+    musicAudio.currentTime = MUSIC_START;
+  }
+  partyMusic.classList.remove("show");
+}
 
-// Interactive Funny Hover Effect on Button
-bloomBtn.addEventListener("mouseenter", () => {
-  const randomPhrase = funnyButtonPhrases[Math.floor(Math.random() * funnyButtonPhrases.length)];
-  const randomTooltip = funnyTooltips[Math.floor(Math.random() * funnyTooltips.length)];
-  btnText.innerText = randomPhrase;
-  funnyTooltip.querySelector("span:last-child").innerText = randomTooltip;
-});
+function destroyMusic() {
+  wantMusic = false;
+  if (musicAudio) { musicAudio.pause(); musicAudio.remove(); musicAudio = null; }
+  partyMusic.classList.remove("show");
+}
 
-// Pointer Parallax
-window.addEventListener("pointermove", (e) => {
-  const px = (e.clientX / window.innerWidth - 0.5) * 2;
-  const py = (e.clientY / window.innerHeight - 0.5) * 2;
-  document.documentElement.style.setProperty("--pointer-x", px.toFixed(3));
-  document.documentElement.style.setProperty("--pointer-y", py.toFixed(3));
-});
+/* ── PARTY MODE ── */
+function setParty(val) {
+  partying = val;
+  document.body.classList.toggle("party", partying);
+  partyBtn.classList.toggle("active", partying);
+  partyBtn.textContent = partying ? "🎉 ¡Parar la fiesta! 🎉" : "🐧 ¡Fiesta de Pingüinos! 🎉";
+  if (partying) {
+    renderPartyPenguins(reduceMotion ? 3 : 5);
+    spawnConfetti(reduceMotion ? 25 : 50);
+    confettiRain = setInterval(() => spawnConfetti(reduceMotion ? 8 : 18), 1800);
+    startMusic();
+  } else {
+    removePartyPenguins();
+    if (confettiRain) { clearInterval(confettiRain); confettiRain = null; }
+    stopMusic();
+  }
+}
 
-// INITIALIZE PAGE
-renderFireflies();
+/* ── CONFETTI ── */
+function spawnConfetti(count) {
+  const icons = ["🌸", "💖", "✨", "🌷", "⭐", "💛", "🎉", "🐧"];
+  for (let i = 0; i < count; i++) {
+    const c = document.createElement("div");
+    c.className = "c-piece";
+    c.textContent = icons[Math.floor(Math.random() * icons.length)];
+    c.style.left = Math.random() * 100 + "%";
+    c.style.fontSize = (1 + Math.random() * 1.3) + "rem";
+    c.style.setProperty("--cdur", (3 + Math.random() * 3) + "s");
+    c.style.setProperty("--cdelay", (Math.random() * 1.4) + "s");
+    c.style.setProperty("--cspin", ((Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 720)) + "deg");
+    c.style.setProperty("--cx", ((Math.random() * 200 - 100).toFixed(0)) + "px");
+    confettiBox.appendChild(c);
+  }
+  setTimeout(() => (confettiBox.innerHTML = ""), 6500);
+}
+
+/* ── FIREFLIES ── */
+function renderFireflies(count) {
+  if (reduceMotion) return;
+  fireflies.innerHTML = "";
+  for (let i = 0; i < count; i++) {
+    const f = document.createElement("span");
+    f.className = "firefly";
+    f.style.left = Math.random() * 100 + "%";
+    f.style.top = (20 + Math.random() * 65) + "%";
+    f.style.setProperty("--fdur", (9 + Math.random() * 8) + "s");
+    f.style.setProperty("--fdelay", (Math.random() * 10) + "s");
+    f.style.setProperty("--fx", ((Math.random() * 120 - 60).toFixed(0)) + "px");
+    f.style.setProperty("--fy", ((Math.random() * -90 - 20).toFixed(0)) + "px");
+    fireflies.appendChild(f);
+  }
+}
+
+/* ── CARD TEXT REVEAL ── */
+function splitWords() {
+  const words = cardText.textContent.trim().split(/\s+/);
+  cardText.innerHTML = words
+    .map((w, i) => `<span class="word" style="transition-delay:${0.35 + i * 0.035}s">${w}</span>`)
+    .join(" ");
+}
+
+/* ── PULSE RING ── */
+function firePulse() {
+  pulseRing.classList.remove("go");
+  void pulseRing.offsetWidth;
+  pulseRing.classList.add("go");
+}
+
+/* ── BLOOM ── */
+function setBloom(val) {
+  bloomed = val;
+  document.body.classList.toggle("bloomed", bloomed);
+  if (bloomed) {
+    firePulse();
+    spawnConfetti(reduceMotion ? 30 : 80);
+  } else if (partying) {
+    setParty(false);
+  }
+  destroyMusic();
+}
+
+btn.addEventListener("click", () => setBloom(true));
+resetBtn.addEventListener("click", () => setBloom(false));
+partyBtn.addEventListener("click", () => setParty(!partying));
+
+splitWords();
 renderGarden();
 renderPenguins();
+renderFireflies(22);

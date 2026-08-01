@@ -1,97 +1,52 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Jardín interactivo de tulipanes y pingüinos para felicitar el Día de la Amistad." />
-    <title>¡Feliz Día de la Amistad! 🌷🐧</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <main class="scene" id="sceneMain" aria-label="Jardín mágico interactivo">
-      <!-- Ambient Lighting & Effects -->
-      <div class="bg-glow bg-glow-1"></div>
-      <div class="bg-glow bg-glow-2"></div>
-      <div class="stars-container" id="starsContainer" aria-hidden="true"></div>
-      <div class="fireflies-container" id="firefliesContainer" aria-hidden="true"></div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Día de la Amistad!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="scene">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="stars"></div>
+    <div class="fireflies" id="fireflies"></div>
 
-      <!-- Soil & Garden Stage -->
-      <section class="garden-stage">
-        <!-- Penguin Squad Layer -->
-        <div class="penguin-field" id="penguinField"></div>
+    <div class="garden" id="garden"></div>
+    <div class="penguin-layer" id="penguinLayer"></div>
+    <div class="party-layer" id="partyLayer" aria-hidden="true"></div>
+    <div class="soil"></div>
 
-        <!-- Tulip Garden Layer -->
-        <div class="tulip-garden" id="tulipGarden"></div>
-
-        <!-- Soil mound & grass -->
-        <div class="soil-mound" aria-hidden="true">
-          <div class="grass-tufts">
-            <span class="tuft t1"></span>
-            <span class="tuft t2"></span>
-            <span class="tuft t3"></span>
-            <span class="tuft t4"></span>
-            <span class="tuft t5"></span>
-            <span class="tuft t6"></span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Centerpiece Interactive UI -->
-      <div class="centerpiece-wrapper">
-        <!-- Funny Button View (Before Click) -->
-        <div class="funny-button-container" id="buttonBox">
-          <div class="funny-tooltip" id="funnyTooltip">
-            <span class="tooltip-icon">⚠️</span>
-            <span>Peligro: Puede causar ternura extrema</span>
-          </div>
-          <button class="bloom-button" id="bloomBtn" type="button">
-            <span class="btn-sparkle left">✨</span>
-            <span class="btn-text" id="btnText">¡Púchale al botoncito coqueto! 😜</span>
-            <span class="btn-sparkle right">🌷</span>
-          </button>
-        </div>
-
-        <!-- Friendship Day Card (After Click) -->
-        <article class="friendship-card" id="friendshipCard" aria-hidden="true">
-          <div class="card-glow"></div>
-          <span class="card-badge">✨ DÍA DE LA AMISTAD ✨</span>
-          <h1 class="card-title">¡Feliz Día de la Amistad! 💛🌷</h1>
-          <p class="card-message">
-            ¡Gracias por iluminar cada día con tu sonrisa, tu buena vibra y momentos inolvidables! 
-            Que nuestra amistad siga floreciendo fuerte, hermosa y siempre llena de alegrías.
-          </p>
-          <div class="card-deco">
-            <span>🐧</span><span>💖</span><span>🌷</span><span>✨</span><span>🐧</span>
-          </div>
-          <div class="card-actions">
-            <button class="action-btn btn-reset" id="resetBtn" type="button">
-              <span>🔒 Volver a Cerrar</span>
-            </button>
-            <button class="action-btn btn-dance" id="danceBtn" type="button">
-              <span>💃 Fiesta de Pingüinos</span>
-            </button>
-            <button class="action-btn btn-color" id="colorBtn" type="button">
-              <span>🎨 Magic</span>
-            </button>
-          </div>
-        </article>
+    <div class="ui" id="ui">
+      <p class="tooltip">⚠️ Peligro: ternura extrema</p>
+      <div class="btn-wrap">
+        <button class="btn" id="btn" type="button"><span class="btn-label">✨ ¡Abracadabra Tulipán! ✨</span></button>
+        <span class="btn-shine" aria-hidden="true"></span>
       </div>
+    </div>
 
-      <!-- Floating Audio Control -->
-      <button class="audio-toggle" id="audioToggle" type="button" title="Activar/Desactivar Sonido" aria-label="Control de sonido">
-        <span id="audioIcon">🔊</span>
-      </button>
+    <article class="card" id="card" aria-live="polite">
+      <span class="card-tag">🌷 DÍA DE LA AMISTAD 🌷</span>
+      <h1 class="card-title">¡Feliz Día de la Amistad!</h1>
+      <p class="card-text" id="cardText">Gracias por iluminar cada día con tu sonrisa, tu buena vibra y momentos inolvidables. Que nuestra amistad siga floreciendo siempre llena de alegría.</p>
+      <div class="card-icons">🐧 💖 🌷 ✨ 🐧</div>
+      <div class="card-actions">
+        <button class="btn btn-party" id="partyBtn" type="button">🐧 ¡Fiesta de Pingüinos! 🎉</button>
+        <button class="btn btn-ghost" id="resetBtn" type="button">🔒 Volver a cerrar</button>
+      </div>
+    </article>
 
-      <!-- Particle Confetti Overlay -->
-      <div class="confetti-container" id="confettiContainer" aria-hidden="true"></div>
-    </main>
-
-    <script src="script.js"></script>
-  </body>
+    <div class="pulse-ring" id="pulseRing" aria-hidden="true"></div>
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="party-music" id="partyMusic" aria-hidden="true">
+      <span class="pm-icon">🎵</span>
+      <span class="pm-label">MUSA ELEVÁ — Omar Courtz</span>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
 </html>
